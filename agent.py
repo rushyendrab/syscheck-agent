@@ -13,7 +13,7 @@ def chat(messages):
     with urllib.request.urlopen("http://localhost:11434/api/chat", body) as r:
         return json.load(r)["message"]
 
-messages = []
+messages = [{"role": "system", "content": "Answer in short, simple English. Use only numbers from the tool result."}]
 while (question := input("\nYou (or 'exit'): ")) != "exit":
     messages.append({"role": "user", "content": question})
     reply = chat(messages)
